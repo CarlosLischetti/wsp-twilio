@@ -4,6 +4,8 @@ const { TW_sendMessage } = require("./send/sendMessage");
 const express = require("express");
 const cors = require("cors");
 
+const {createMessage} = require("./twilio/enviaWhatsApp");
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -17,6 +19,9 @@ app.get("/sendMsg", TW_sendMessage);
 app.get("/", (req, res) => {
   res.send("Jalou beibí !!");
 });
+
+createMessage();
+
 
 const server = require("http").Server(app);
 server.listen(port, () => {

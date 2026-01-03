@@ -1,0 +1,25 @@
+{
+  "account_sid": "ACc0167f77b12b73455f4b91c29547ca8e",
+  "api_version": "2010-04-01",
+  "body": "Recordatorio de turno m\u00e9dico de *Clinica san andres*\n\nEstimado/a Carlos Lischetti.\n\nUsted tiene turno con el Dr. Juan Cureta el d\u00eda 5 de enero a las 18:00, especialidad: Traumatolog\u00eda.\n\nLe solicitamos que nos informe si va a concurrir o desea cancelar el turno presionando uno de los botones de abajo.",
+  "date_created": "Fri, 02 Jan 2026 15:53:53 +0000",
+  "date_sent": "Fri, 02 Jan 2026 15:53:54 +0000",
+  "date_updated": "Fri, 02 Jan 2026 15:53:54 +0000",
+  "direction": "outbound-api",
+  "error_code": 63016,
+  "error_message": null,
+  "from": "whatsapp:+5493329604447",
+  "messaging_service_sid": null,
+  "num_media": "0",
+  "num_segments": "1",
+  "price": null,
+  "price_unit": "USD",
+  "sid": "MM81a5c7513478cfc51c9b3463fd9ceec8",
+  "status": "undelivered",
+  "subresource_uris": {
+    "feedback": "/2010-04-01/Accounts/ACc0167f77b12b73455f4b91c29547ca8e/Messages/MM81a5c7513478cfc51c9b3463fd9ceec8/Feedback.json",
+    "media": "/2010-04-01/Accounts/ACc0167f77b12b73455f4b91c29547ca8e/Messages/MM81a5c7513478cfc51c9b3463fd9ceec8/Media.json"
+  },
+  "to": "whatsapp:+5493329301898",
+  "uri": "/2010-04-01/Accounts/ACc0167f77b12b73455f4b91c29547ca8e/Messages/MM81a5c7513478cfc51c9b3463fd9ceec8.json"
+}
