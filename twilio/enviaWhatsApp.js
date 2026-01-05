@@ -10,8 +10,8 @@ const client = twilio(accountSid, authToken);
 async function createMessage() {
   const message = await client.messages.create({
     body: "This is a WhatsApp message sent with Twilio!",
-    from: "whatsapp:+13153848037",
-    to: "whatsapp:+5493329301898",
+    from: "whatsapp:+5493329604447",
+    to: "whatsapp:+5493415027238",
   });
 
   console.log(message.body);

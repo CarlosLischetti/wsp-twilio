@@ -14,13 +14,12 @@ const port = process.env.PORT || 3000;
 
 // API Twilio
 app.get("/sendMsg", TW_sendMessage);
+app.get("/sendMsgLibre", createMessage);
 
 // API DF
 app.get("/", (req, res) => {
   res.send("Jalou beibí !!");
 });
-
-createMessage();
 
 
 const server = require("http").Server(app);
