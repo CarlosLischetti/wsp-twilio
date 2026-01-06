@@ -1,0 +1,17 @@
+{
+  // Use IntelliSense para saber los atributos posibles.
+  // Mantenga el puntero para ver las descripciones de los existentes atributos.
+  // Para más información, visite: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Launch Program",
+      "skipFiles": ["<node_internals>/**"],
+      "program": "${workspaceFolder}/src/app.js",
+      "runtimeExecutable": "/home/caio/.nvm/versions/node/v22.12.0/bin/node"
+      //"runtimeExecutable": "/home/carlos/.nvm/versions/node/v21.7.1/bin/node"
+    }
+  ]
+}
