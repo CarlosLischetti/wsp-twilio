@@ -9,14 +9,10 @@ export async function TW_sendMessageTemplate(req, res) {
     periodo,
     partida,
     tasa,
-    clienteId,
-    fileName,
+    clienteId
   } = req.body;
 
-  // Armamos la URL para la variable {{4}}
-  const urlArchivo = `${clienteId || "1038"}/${fileName || "trff.pdf"}`;
-
-  //const urlArchivo = `https://demo.twilio.com/owl.png`;
+  const fileName = req.file?.filename;
 
   twilioClient.messages
     .create({
@@ -43,7 +39,7 @@ export async function TW_sendMessageTemplate(req, res) {
       fs.appendFile('message_logs.txt', logEntry, (err) => {
         if (err) {
           console.error('Error al guardar el registro del mensaje:', err);
-        } 
+        }
       });
 
     })
