@@ -35,7 +35,6 @@ build/Release
 # Dependency directories
 node_modules/
 jspm_packages/
-.wwebjs_auth/
 
 # TypeScript v1 declaration files
 typings/
@@ -77,5 +76,3 @@ typings/
 .fusebox/
 *.html
 .vscode/launch.json
-node_modules/.package-lock.json
-package-lock.json
