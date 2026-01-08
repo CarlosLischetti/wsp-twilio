@@ -16,7 +16,7 @@ export async function TW_sendMessageTemplate(req, res) {
 
   twilioClient.messages
     .create({
-      from: "whatsapp:+5493329604447",
+      from: "whatsapp:+5492983523152",
       contentSid: "HX7658aaf942c612fe5dfa58d7d9db0f8a",
       contentVariables: JSON.stringify({
         1: periodo,
