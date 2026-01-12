@@ -79,3 +79,4 @@ typings/
 .vscode/launch.json
 node_modules/.package-lock.json
 package-lock.json
+*.json
