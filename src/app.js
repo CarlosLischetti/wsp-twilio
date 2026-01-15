@@ -2,7 +2,7 @@ import express from "express";
 import bodyParser from 'body-parser';
 
 import multer from 'multer';
-const upload = multer()
+import { existsSync } from "fs";
 
 import http from "http";
 import "dotenv/config";
@@ -10,7 +10,7 @@ import { TW_sendMessage } from "./twilio/sendMessage.js";
 import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
 import { TW_statusWebhook } from "./twilio/statusWebhook.js";
 import { servePdf } from "./routes/publicPdf.js";
-
+import { crearCarpeta } from "../../funciones/fncFiles.js";
 
 const app = express();
 
@@ -21,6 +21,24 @@ app.use(bodyParser.urlencoded({ extended: true }));
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+
+const storage = multer.diskStorage({
+  destination: async function (req, file, cb) {
+    let pathArchivo = process.env.PDF_CARPETA;
+    if (pathArchivo.endsWith("/")) {
+      pathArchivo = pathArchivo.slice(0, -1);
+    }
+    pathArchivo = pathArchivo + "/";
+    if (!existsSync(pathArchivo)) {
+      await crearCarpeta(pathArchivo);
+    }
+    cb(null, pathArchivo);
+  },
+  filename: function (req, file, cb) {
+    cb(null, file.originalname);
+  },
+});
+const upload = multer({ storage });
 
 app.get("/", (_, res) => {
   res.send("🟢 API WhatsApp Twilio OK");
