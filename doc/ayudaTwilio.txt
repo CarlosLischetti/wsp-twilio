@@ -1,0 +1,4 @@
+Para enviar mensajes en entorno de desarrollo
+- Mandar el mensaje "join hardly-social" al nro14155238886
+- Usar las credenciales:
+    -   

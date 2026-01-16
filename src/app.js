@@ -1,13 +1,14 @@
 import express from "express";
-import bodyParser from 'body-parser';
+import bodyParser from "body-parser";
 
-import multer from 'multer';
+import multer from "multer";
 import { existsSync } from "fs";
 
 import http from "http";
 import "dotenv/config";
 import { TW_sendMessage } from "./twilio/sendMessage.js";
 import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
+import { TW_sendMessageTemplateFull } from "./twilio/sendMessageTemplateFull.js";
 import { TW_statusWebhook } from "./twilio/statusWebhook.js";
 import { servePdf } from "./routes/publicPdf.js";
 import { crearCarpeta } from "../../funciones/fncFiles.js";
@@ -47,10 +48,14 @@ app.get("/", (_, res) => {
 app.get("/boleta/:file", servePdf);
 
 app.post("/sendMsg", TW_sendMessage);
-app.post("/sendMsgTemplate", upload.single('file'),TW_sendMessageTemplate);
+app.post("/sendMsgTemplate", upload.single("file"), TW_sendMessageTemplate);
+app.post(
+  "/sendMsgTemplateFull",
+  upload.single("file"),
+  TW_sendMessageTemplateFull
+);
 //app.get("/messages/:sid", TW_getMessageStatus);
 //app.post("/status", TW_statusWebhook);
-
 
 /*
 Configurar Twilio (CRÍTICO)
@@ -66,7 +71,6 @@ read
 failed
 undelivered
 */
-
 
 const server = http.createServer(app);
 server.listen(port, () => {

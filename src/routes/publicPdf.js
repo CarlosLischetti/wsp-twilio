@@ -3,7 +3,7 @@ import fs from "fs";
 
 const pdfCarpeta = process.env.PDF_CARPETA;
 
-export function servePdf(req, res) {
+function servePdf(req, res) {
   const { file } = req.params;
   
   const pdfPath = path.resolve(
@@ -21,3 +21,5 @@ export function servePdf(req, res) {
 
   res.sendFile(pdfPath);
 }
+
+export { servePdf };  
