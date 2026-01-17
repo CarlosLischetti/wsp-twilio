@@ -1,4 +1,4 @@
-import { ejecutarAPI } from "../utils/axios.js";
+import { ejecutarAPI_Postman } from "../utils/axios.js";
 import { getLinkServidorDB } from "../utils/getLinkServidorDB.js";
 
 // crear un map para guardar los datos de los clientes en un objeto
@@ -13,7 +13,7 @@ const setMapCliente = (idCliente, datosCliente) => {
 const getMapCliente = async (idCliente) => {
   // verifico si existe registro en el map para cargarlo si no existe
   if (!clientes.has(idCliente)) {
-    const respuesta = await ejecutarAPI(
+    const respuesta = await ejecutarAPI_Postman(
       getLinkServidorDB("clientes"),
       { idCliente }
     );

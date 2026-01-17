@@ -17,7 +17,7 @@ async function TW_sendMessageTemplateFull(req, res) {
   const fileName = req.file?.filename;
 
   const datosCliente = await getMapCliente(idCliente);
-  console.log(datosCliente);
+ console.log(datosCliente);
 
   /* twilioClient.messages
     .create({
