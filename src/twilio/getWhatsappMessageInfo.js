@@ -1,4 +1,4 @@
-import { twilioClient } from "./client.js";
+import { getTwilioClient } from "./client.js";
 
 function normalizeStatus(status) {
   const map = {
@@ -9,14 +9,15 @@ function normalizeStatus(status) {
     failed: "ERROR",
     undelivered: "NO_ENTREGADO",
   };
-
   return map[status] ?? "DESCONOCIDO";
 }
 
-export async function getWhatsappMessageInfo(messageSid) {
+export async function getWhatsappMessageInfo(id_cliente, messageSid) {
   if (!messageSid) {
     throw new Error("messageSid requerido");
   }
+
+  const twilioClient = getTwilioClient(id_cliente);
 
   const message = await twilioClient.messages(messageSid).fetch();
 

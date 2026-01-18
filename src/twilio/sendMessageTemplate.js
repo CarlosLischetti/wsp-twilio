@@ -27,7 +27,7 @@ async function TW_sendMessageTemplate(req, res) {
       to: `whatsapp:+${number}`,
     })
     .then(async (message) => {
-      const info = await getWhatsappMessageInfo(message.sid);
+      const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
         ok: true,
         messageSid: message.sid,

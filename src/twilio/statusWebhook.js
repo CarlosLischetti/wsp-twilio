@@ -9,13 +9,14 @@ export async function TW_statusWebhook(req, res) {
       ErrorMessage,
       To,
       From,
+      id_cliente
     } = req.body;
 
     if (!MessageSid) {
       return res.status(400).send("MessageSid missing");
     }
 
-    const info = await getWhatsappMessageInfo(MessageSid);
+    const info = await getWhatsappMessageInfo(id_cliente, MessageSid);
 
     // 👉 acá normalmente persistís en DB
     console.log("📩 WhatsApp status update:", {

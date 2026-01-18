@@ -82,3 +82,4 @@ package-lock.json
 *.json
 package-lock.json
 *.json
+message_logs.txt

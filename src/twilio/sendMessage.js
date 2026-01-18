@@ -3,7 +3,7 @@ import { getWhatsappMessageInfo } from "./getWhatsappMessageInfo.js";
 
 export async function TW_sendMessage(req, res) {
   try {
-    const { message, number } = req.body;
+    const { id_cliente, message, number } = req.body;
 
     if (!message || !number) {
       return res.status(400).json({
@@ -19,7 +19,7 @@ export async function TW_sendMessage(req, res) {
       })
       .then(async (message) => {
         console.log(message.sid);
-        const info = await getWhatsappMessageInfo(message.sid);
+        const info = await getWhatsappMessageInfo(id_cliente, message.sid);
         res.status(200).json({
           ok: true,
           messageSid: message.sid,

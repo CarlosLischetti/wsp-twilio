@@ -6,8 +6,9 @@ import { existsSync } from "fs";
 
 import http from "http";
 import "dotenv/config";
+/* 
 import { TW_sendMessage } from "./twilio/sendMessage.js";
-import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
+import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js"; */
 import { TW_sendMessageTemplateFull } from "./twilio/sendMessageTemplateFull.js";
 import { TW_statusWebhook } from "./twilio/statusWebhook.js";
 import { servePdf } from "./routes/publicPdf.js";
@@ -47,8 +48,9 @@ app.get("/", (_, res) => {
 
 app.get("/boleta/:file", servePdf);
 
+/* 
 app.post("/sendMsg", TW_sendMessage);
-app.post("/sendMsgTemplate", upload.single("file"), TW_sendMessageTemplate);
+app.post("/sendMsgTemplate", upload.single("file"), TW_sendMessageTemplate); */
 app.post(
   "/sendMsgTemplateFull",
   upload.single("file"),

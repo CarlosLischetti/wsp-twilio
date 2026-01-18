@@ -1,11 +1,12 @@
 import { getMapCliente } from "../global/mapClientes.js";
-import { twilioClient } from "./client.js";
+//import { twilioClient } from "./client.js";
 import { getWhatsappMessageInfo } from "./getWhatsappMessageInfo.js";
 import fs from "fs";
+import { getTwilioClient } from "./client.js";
 
 async function TW_sendMessageTemplateFull(req, res) {
   const {
-    idCliente,
+    id_cliente,
     number,
     variable_01,
     variable_02,
@@ -16,11 +17,11 @@ async function TW_sendMessageTemplateFull(req, res) {
 
   const fileName = req.file?.filename;
 
-  const datosCliente = await getMapCliente(idCliente);
+  const datosCliente = await getMapCliente(id_cliente);
 
   console.log("DDDDDDDDDDDDDDDatos Cliente", datosCliente);
 
-  if (!datosCliente.cl_id == 1038) {
+  /* if (!datosCliente.cl_id == 1038) {
     twilioClient.messages
       .create({
         from: "whatsapp:+5492983523152",
@@ -34,7 +35,7 @@ async function TW_sendMessageTemplateFull(req, res) {
         to: `whatsapp:+${number}`,
       })
       .then(async (message) => {
-        const info = await getWhatsappMessageInfo(message.sid);
+        const info = await getWhatsappMessageInfo(id_cliente, message.sid);
         res.status(200).json({
           ok: true,
           messageSid: message.sid,
@@ -55,19 +56,26 @@ async function TW_sendMessageTemplateFull(req, res) {
         console.error("Error Twilio:", error);
         res.status(500).json({ ok: false, error: error.message });
       });
-  } else {
+  } else */ {
+    // acpa debo traer el map del cliente de twilio
+    const twilioClient = getTwilioClient(
+      datosCliente.cl_id,
+      datosCliente.cl_twl_account_sid,
+      datosCliente.cl_twl_auth_token,
+    );
+
     twilioClient.messages
       .create({
         from: `whatsapp:+${datosCliente.cl_twl_number}`,
         contentSid: datosCliente.cl_twl_template_id,
         contentVariables: JSON.stringify({
           1: variable_01,
-          2: variable_01
+          2: variable_02,
         }),
         to: `whatsapp:+${number}`,
       })
       .then(async (message) => {
-        const info = await getWhatsappMessageInfo(message.sid);
+        const info = await getWhatsappMessageInfo(id_cliente, message.sid);
         res.status(200).json({
           ok: true,
           messageSid: message.sid,

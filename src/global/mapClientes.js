@@ -11,10 +11,12 @@ const setMapCliente = (id_cliente, datosCliente) => {
 
 // funcion para obtener los datos de un cliente
 const getMapCliente = async (id_cliente) => {
+  // conviero id_cliente en variable de tipo entero
+  id_cliente = parseInt(id_cliente);
   // verifico si existe registro en el map para cargarlo si no existe
   if (!clientes.has(id_cliente)) {
     const respuesta = await ejecutarAPI(getLinkServidorDB("clientes"), {
-      id_cliente: "3000",
+      id_cliente,
       archivo: "",
     });
     if (respuesta.estado) {
@@ -30,6 +32,7 @@ const getMapCliente = async (id_cliente) => {
 
 // funcion para eliminar un cliente
 const deleteMapCliente = (id_cliente) => {
+  id_cliente = parseInt(id_cliente);
   clientes.delete(id_cliente);
 };
 
