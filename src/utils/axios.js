@@ -17,7 +17,7 @@ async function ejecutarAPI(url, parametros = {}, fileName) {
     var data = qs.stringify(parametros);
     var config = {
       method: "post",
-      url: url, 
+      url: url,
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
       },

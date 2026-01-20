@@ -19,6 +19,7 @@ const getMapCliente = async (id_cliente) => {
       id_cliente,
       archivo: "",
     });
+
     if (respuesta.estado) {
       setMapCliente(id_cliente, respuesta.respuesta.registros[0]);
       return respuesta.respuesta.registros[0];
