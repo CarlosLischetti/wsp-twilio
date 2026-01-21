@@ -12,6 +12,7 @@ async function TW_sendMessageTemplateFull(req, res) {
     variable_03,
     variable_04,
     variable_05,
+    variable_06,
   } = req.body;
 
   const fileName = req.file?.filename;
@@ -25,7 +26,7 @@ async function TW_sendMessageTemplateFull(req, res) {
       error: `No se encontraron datos del cliente: ${id_cliente}`,
     });
   }
-  
+
   // aca debo traer el map del cliente de twilio
   const twilioClient = getTwilioClient(
     datosCliente.cl_id,
@@ -40,9 +41,9 @@ async function TW_sendMessageTemplateFull(req, res) {
   if (variable_03) contentVariables["3"] = variable_03;
   if (variable_04) contentVariables["4"] = variable_04;
   if (variable_05) contentVariables["5"] = variable_05;
-
+  if (variable_06) contentVariables["6"] = variable_06;
+  // si 
   // enviar el mensaje
-
   twilioClient.messages
     .create({
       from: `whatsapp:+${datosCliente.cl_twl_number}`,
@@ -51,6 +52,19 @@ async function TW_sendMessageTemplateFull(req, res) {
       to: `whatsapp:+${number}`,
     })
     .then(async (message) => {
+      console.log("Message SID:", message.sid);
+      console.log("Message Status:", message.status);
+      console.log("Message Error Code:", message.errorCode);
+      console.log("Message Error Message:", message.errorMessage);
+      console.log("Message Date Created:", message.dateCreated);
+      console.log("Message Date Sent:", message.dateSent);
+      console.log("Message Date Updated:", message.dateUpdated);
+      console.log("Message To:", message.to);
+      console.log("Message From:", message.from);
+      console.log("Message Body:", message.body);
+      console.log("Message Media:", message.media);
+      console.log("Message Type:", message.type);
+      
       const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
         ok: true,
