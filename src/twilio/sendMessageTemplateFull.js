@@ -2,6 +2,7 @@ import { getMapCliente } from "../global/mapClientes.js";
 import { getWhatsappMessageInfo } from "./getWhatsappMessageInfo.js";
 import fs from "fs";
 import { getTwilioClient } from "./client.js";
+import { grabarMensaje } from "../global/grabarMensaje.js";
 
 async function TW_sendMessageTemplateFull(req, res) {
   const {
@@ -13,6 +14,7 @@ async function TW_sendMessageTemplateFull(req, res) {
     variable_04,
     variable_05,
     variable_06,
+    id_sender,
   } = req.body;
 
   const fileName = req.file?.filename;
@@ -42,7 +44,7 @@ async function TW_sendMessageTemplateFull(req, res) {
   if (variable_04) contentVariables["4"] = variable_04;
   if (variable_05) contentVariables["5"] = variable_05;
   if (variable_06) contentVariables["6"] = variable_06;
-  // si 
+  // si
   // enviar el mensaje
   twilioClient.messages
     .create({
@@ -64,7 +66,26 @@ async function TW_sendMessageTemplateFull(req, res) {
       console.log("Message Body:", message.body);
       console.log("Message Media:", message.media);
       console.log("Message Type:", message.type);
-      
+
+      const resultadoGrabarMensaje = await grabarMensaje({
+        id_mensaje: message.sid,
+        id_cliente: parseInt(id_cliente),
+        from: message.from?.replace("whatsapp:+", ""),
+        to: message.to?.replace("whatsapp:+", ""),
+        mensaje: message.body,
+        id_sender: id_sender,
+
+        // template_utilizado: datosCliente.cl_twl_template_id,
+        // variables_utilizadas: contentVariables,
+        // // estado: message.status,
+        // error_code: message.errorCode,
+        // error_message: message.errorMessage,
+        // fecha_creacion: message.dateCreated,
+        // fecha_envio: message.dateSent,
+        // fecha_actualizacion: message.dateUpdated,
+      });
+      console.log("Resultado Grabar Mensaje:", resultadoGrabarMensaje);
+
       const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
         ok: true,
