@@ -89,7 +89,11 @@ async function TW_sendMessageTemplateFull(req, res) {
       const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
         ok: true,
-        messageSid: message.sid,
+        estado: info.estado,
+        estadoTwilio: info.estadoTwilio,
+        errorCode: info.error.codigo,
+        errorMessage: info.error.mensaje,
+        errorMessage: info.sid,
         info,
       });
 
