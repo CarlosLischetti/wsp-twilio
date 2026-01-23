@@ -83,3 +83,6 @@ package-lock.json
 package-lock.json
 *.json
 message_logs.txt
+*.json
+*.json
+*.txt
