@@ -4,17 +4,9 @@ import fs from "fs";
 import { getTwilioClient } from "./client.js";
 import { grabarMensaje } from "../global/grabarMensaje.js";
 
-async function TW_sendMessageTemplateFull(req, res) {
+async function TW_sendMessageJSON(req, res) {
   const {
-    id_cliente,
-    number,
-    variable_01,
-    variable_02,
-    variable_03,
-    variable_04,
-    variable_05,
-    variable_06,
-    id_sender,
+    id_cliente
   } = req.body;
 
   const fileName = req.file?.filename;
@@ -54,6 +46,7 @@ async function TW_sendMessageTemplateFull(req, res) {
       to: `whatsapp:+${number}`,
     })
     .then(async (message) => {
+      /* 
       console.log("Message SID:", message.sid);
       console.log("Message Status:", message.status);
       console.log("Message Error Code:", message.errorCode);
@@ -65,7 +58,7 @@ async function TW_sendMessageTemplateFull(req, res) {
       console.log("Message From:", message.from);
       console.log("Message Body:", message.body);
       console.log("Message Media:", message.media);
-      console.log("Message Type:", message.type);
+      console.log("Message Type:", message.type); */
 
       const resultadoGrabarMensaje = await grabarMensaje({
         id_mensaje: message.sid,
@@ -84,12 +77,16 @@ async function TW_sendMessageTemplateFull(req, res) {
         // fecha_envio: message.dateSent,
         // fecha_actualizacion: message.dateUpdated,
       });
-      console.log("Resultado Grabar Mensaje:", resultadoGrabarMensaje);
+      //console.log("Resultado Grabar Mensaje:", resultadoGrabarMensaje);
 
       const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
         ok: true,
-        messageSid: message.sid,
+        estado: info.estado,
+        estadoTwilio: info.estadoTwilio,
+        errorCode: info.error?.codigo || null,
+        errorMessage: info.error?.mensaje || null,
+        errorMessage: info.sid,
         info,
       });
 
@@ -109,4 +106,4 @@ async function TW_sendMessageTemplateFull(req, res) {
     });
 }
 
-export { TW_sendMessageTemplateFull };
+export { TW_sendMessageJSON };

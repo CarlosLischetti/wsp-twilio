@@ -6,12 +6,8 @@ import { existsSync } from "fs";
 
 import http from "http";
 import "dotenv/config";
-/* 
-import { TW_sendMessage } from "./twilio/sendMessage.js";
-import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js"; */
-import { TW_sendMessageTemplateFull } from "./twilio/sendMessageTemplateFull.js";
-import { TW_sendMessage } from "./twilio/sendMessage.js";
-// import { TW_statusWebhook } from "./twilio/statusWebhook.js";
+import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
+import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
 import { crearCarpeta } from "../../funciones/fncFiles.js";
 
@@ -50,17 +46,19 @@ app.get("/", (_, res) => {
 app.get("/boleta/:file", servePdf);
 
 app.post(
-  "/sendMsg",
-  upload.single("file"),
-  TW_sendMessage,
-);
-app.post(
   "/sendMsgTemplateFull",
   upload.single("file"),
-  TW_sendMessageTemplateFull,
+  TW_sendMessageTemplate,
 );
+
+app.post(
+  "/sendMsgJSON",
+  upload.single("file"),
+  TW_sendMessageJSON,
+);
+
+
 //app.get("/messages/:sid", TW_getMessageStatus);
-//app.post("/status", TW_statusWebhook);
 
 /*
 Configurar Twilio (CRÍTICO)

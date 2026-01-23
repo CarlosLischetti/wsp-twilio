@@ -1,42 +1,55 @@
 import axios from "axios";
 import axiosRetry from "axios-retry";
-import qs from "qs";
+import FormData from "form-data";
+import fs from "fs";
 
-// Configurar reintentos para axios: hasta 3 veces, con backoff exponencial
+// Configurar reintentos para axios
 axiosRetry(axios, {
   retries: 3,
   retryDelay: axiosRetry.exponentialDelay,
   retryCondition: (error) =>
-    axiosRetry.isNetworkError(error) || // errores de red
-    axiosRetry.isRetryableError(error) || // errores 5xx
+    axiosRetry.isNetworkError(error) ||
+    axiosRetry.isRetryableError(error) ||
     error.code === "ECONNABORTED",
 });
 
-async function ejecutarAPI(url, parametros = {}, fileName) {
-  return new Promise(async (resolve, reject) => {
-    var data = qs.stringify(parametros);
-    var config = {
-      method: "post",
-      url: url,
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      data: data,
-    };
+async function ejecutarAPI(url, parametros = {}, file) {
+  return new Promise(async (resolve) => {
+    try {
+      const formData = new FormData();
 
-    await axios(config)
-      .then(function (response) {
-        resolve({
-          estado: true,
-          respuesta: response.data,
-        });
-      })
-      .catch(function (error) {
-        resolve({
-          estado: false,
-          respuesta: error.response?.data || error.message,
-        });
+      // Agregar parámetros normales
+      Object.keys(parametros).forEach((key) => {
+        formData.append(key, parametros[key]);
       });
+
+      // Agregar archivo
+      if (file) {
+        formData.append("file", fs.createReadStream(file));
+        // "file" debe coincidir con el nombre esperado por la API
+      }
+
+      const config = {
+        method: "post",
+        url: url,
+        headers: {
+          ...formData.getHeaders(),
+        },
+        data: formData,
+      };
+
+      const response = await axios(config);
+
+      resolve({
+        estado: true,
+        respuesta: response.data,
+      });
+    } catch (error) {
+      resolve({
+        estado: false,
+        respuesta: error.response?.data || error.message,
+      });
+    }
   });
 }
 
