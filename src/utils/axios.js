@@ -13,7 +13,45 @@ axiosRetry(axios, {
     error.code === "ECONNABORTED",
 });
 
-async function ejecutarAPI(url, parametros = {}, file) {
+async function ejecutarAPI(url, parametros = {}, filePath) {
+  try {
+    // 🔹 SIN archivo → urlencoded
+    if (!filePath) {
+      const data = new URLSearchParams(parametros);
+
+      const response = await axios.post(url, data.toString(), {
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        timeout: 60000,
+      });
+
+      return { estado: true, respuesta: response.data };
+    }
+
+    // 🔹 CON archivo → multipart
+    const formData = new FormData();
+
+    for (const key in parametros) {
+      formData.append(key, parametros[key]);
+    }
+
+    formData.append("file", fs.createReadStream(filePath));
+
+    const response = await axios.post(url, formData, {
+      headers: { ...formData.getHeaders() },
+      timeout: 120000,
+      maxBodyLength: Infinity,
+    });
+
+    return { estado: true, respuesta: response.data };
+  } catch (error) {
+    return {
+      estado: false,
+      respuesta: error.response?.data || error.message,
+    };
+  }
+}
+
+async function ejecutarAPI_Respaldo(url, parametros = {}, file) {
   return new Promise(async (resolve) => {
     try {
       const formData = new FormData();
@@ -45,6 +83,7 @@ async function ejecutarAPI(url, parametros = {}, file) {
         respuesta: response.data,
       });
     } catch (error) {
+      console.error("Error_en_ejecutarAPI:", error.message);
       resolve({
         estado: false,
         respuesta: error.response?.data || error.message,

@@ -44,8 +44,8 @@ async function TW_sendMessageTemplate(req, res) {
   if (variable_04) contentVariables["4"] = variable_04;
   if (variable_05) contentVariables["5"] = variable_05;
   if (variable_06) contentVariables["6"] = variable_06;
-  // si
-  // enviar el mensaje
+
+  /* 
   twilioClient.messages
     .create({
       from: `whatsapp:+${datosCliente.cl_twl_number}`,
@@ -54,20 +54,6 @@ async function TW_sendMessageTemplate(req, res) {
       to: `whatsapp:+${number}`,
     })
     .then(async (message) => {
-      /* 
-      console.log("Message SID:", message.sid);
-      console.log("Message Status:", message.status);
-      console.log("Message Error Code:", message.errorCode);
-      console.log("Message Error Message:", message.errorMessage);
-      console.log("Message Date Created:", message.dateCreated);
-      console.log("Message Date Sent:", message.dateSent);
-      console.log("Message Date Updated:", message.dateUpdated);
-      console.log("Message To:", message.to);
-      console.log("Message From:", message.from);
-      console.log("Message Body:", message.body);
-      console.log("Message Media:", message.media);
-      console.log("Message Type:", message.type); */
-
       const resultadoGrabarMensaje = await grabarMensaje({
         id_mensaje: message.sid,
         id_cliente: parseInt(id_cliente),
@@ -75,17 +61,7 @@ async function TW_sendMessageTemplate(req, res) {
         to: message.to?.replace("whatsapp:+", ""),
         mensaje: message.body,
         id_sender: id_sender,
-
-        // template_utilizado: datosCliente.cl_twl_template_id,
-        // variables_utilizadas: contentVariables,
-        // // estado: message.status,
-        // error_code: message.errorCode,
-        // error_message: message.errorMessage,
-        // fecha_creacion: message.dateCreated,
-        // fecha_envio: message.dateSent,
-        // fecha_actualizacion: message.dateUpdated,
       });
-      //console.log("Resultado Grabar Mensaje:", resultadoGrabarMensaje);
 
       const info = await getWhatsappMessageInfo(id_cliente, message.sid);
       res.status(200).json({
@@ -111,7 +87,12 @@ async function TW_sendMessageTemplate(req, res) {
     .catch((error) => {
       console.error("Error Twilio:", error);
       res.status(500).json({ ok: false, error: error.message });
-    });
+    }); */
+
+  res.status(200).json({
+    ok: true,
+    estado: "Terminado",
+  });
 }
 
 export { TW_sendMessageTemplate };

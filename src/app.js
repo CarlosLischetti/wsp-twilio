@@ -1,5 +1,6 @@
 import express from "express";
 import bodyParser from "body-parser";
+import { upload } from "./utils/upload.js";
 
 import multer from "multer";
 import { existsSync } from "fs";
@@ -21,23 +22,6 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
-const storage = multer.diskStorage({
-  destination: async function (req, file, cb) {
-    let pathArchivo = process.env.PDF_CARPETA;
-    if (pathArchivo.endsWith("/")) {
-      pathArchivo = pathArchivo.slice(0, -1);
-    }
-    pathArchivo = pathArchivo + "/";
-    if (!existsSync(pathArchivo)) {
-      await crearCarpeta(pathArchivo);
-    }
-    cb(null, pathArchivo);
-  },
-  filename: function (req, file, cb) {
-    cb(null, file.originalname);
-  },
-});
-const upload = multer({ storage });
 
 app.get("/", (_, res) => {
   res.send("🟢 API WhatsApp Twilio OK");
