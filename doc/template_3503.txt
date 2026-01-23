@@ -1,0 +1,18 @@
+Sr/a. Contribuyente *{{1}}*
+
+Queremos informarle que se encuentra disponible la Cuota Anual *{{2}}* de su *INMUEBLE* - CTA {{3}} *Manzana* {{4}} *Lote* {{5}} *Sección* {{6}}
+El total a pagar es de {{7}} y vence el día {{}}8
+Por consultas comuníquese al celular 3586009393
+
+*COMUNA DE VILLA CAÑADA DEL SAUCE*
+
+
+
+variable_01: CONTRI-WHA 	ALF 100
+variable_02: ANO-BAS 	NUM 4
+variable_03: CTA-6AUX 	NUM 6
+variable_04: MANZ1-CAT	NUM 3
+variable_05: LOTE-CAT	NUM 3
+variable_06: SEC-CAT		ALT 1
+variable_07: MASC-102 	NUM 10 + 2 DEC
+variable_08: MASFEA 		DD/MM/AAAA
