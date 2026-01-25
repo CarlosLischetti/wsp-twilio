@@ -1,6 +1,6 @@
 import express from "express";
 import bodyParser from "body-parser";
-import { upload } from "./utils/upload.js";
+import { uploadPDF } from "./utils/upload.js";
 
 import multer from "multer";
 import { existsSync } from "fs";
@@ -10,7 +10,6 @@ import "dotenv/config";
 import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
 import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
-import { crearCarpeta } from "../../funciones/fncFiles.js";
 
 const app = express();
 
@@ -29,18 +28,35 @@ app.get("/", (_, res) => {
 
 app.get("/boleta/:file", servePdf);
 
+/* 
 app.post(
   "/sendMsgTemplateFull",
-  upload.single("file"),
+  uploadPDF.single("file"),
   TW_sendMessageTemplate,
-);
+); */
 
+/* 
 app.post(
-  "/sendMsgJSON",
-  upload.single("file"),
+  "/sendMsgJSON_Respaldo",
+  uploadPDF.single("file"),
   TW_sendMessageJSON,
-);
+); */
 
+app.post("/sendMsgTemplateFull", uploadPDF, (req, res) => {
+  TW_sendMessageTemplate(req, res);
+  res.json({
+    ok: true,
+    archivo: req.file,
+  });
+});
+
+app.post("/sendMsgJSON", uploadPDF, (req, res) => {
+  TW_sendMessageJSON(req, res);
+  res.json({
+    ok: true,
+    archivo: req.file,
+  });
+});
 
 //app.get("/messages/:sid", TW_getMessageStatus);
 

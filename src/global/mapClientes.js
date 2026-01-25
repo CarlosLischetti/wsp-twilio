@@ -1,3 +1,5 @@
+import path from "path";
+import fs from "fs";
 import { ejecutarAPI } from "../utils/axios.js";
 import { getLinkServidorDB } from "../utils/getLinkServidorDB.js";
 
@@ -19,6 +21,13 @@ const getMapCliente = async (id_cliente) => {
       id_cliente,
       archivo: "",
     });
+
+    // defino la constante folder y le asigno el path completo de la raiz del proyecto y le agrego "/log"
+    const folder = path.join(process.cwd(), `log/${id_cliente}`);
+    // si no existe la carpeta folder la creo
+    if (!fs.existsSync(folder)) {
+      fs.mkdirSync(folder, { recursive: true });
+    }
 
     if (respuesta.estado) {
       setMapCliente(id_cliente, respuesta.respuesta.registros[0]);

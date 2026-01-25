@@ -1,4 +1,6 @@
 Para enviar mensajes en entorno de desarrollo
 - Mandar el mensaje "join hardly-social" al nro14155238886
 - Usar las credenciales:
-    -   
+    -   Accounts: ACc0167f77b12b73455f4b91c29547ca8e
+    -   Token: 9afca29e09b4ccd8e488791062365ff6
+    -   ContentSid=HXb5b62575e6e4ff6129ad7c8efe1f983e

@@ -1,109 +1,98 @@
 import { getMapCliente } from "../global/mapClientes.js";
-import { getWhatsappMessageInfo } from "./getWhatsappMessageInfo.js";
-import fs from "fs";
-import { getTwilioClient } from "./client.js";
-import { grabarMensaje } from "../global/grabarMensaje.js";
+import { subirArchivoJson } from "../utils/subirArchivoJson.js";
+import { getLinkServidorDB } from "../utils/getLinkServidorDB.js";
+import { getVariablesMensajesPendientes } from "../utils/getVariablesMensajesPendientes.js";
+import { sendMsg } from "./sendMsg.js";
 
 async function TW_sendMessageJSON(req, res) {
-  const {
-    id_cliente
-  } = req.body;
+  const { id_cliente } = req.body;
 
-  const fileName = req.file?.filename;
+  const archivo = req.file?.path;
+
+  // agrego las validaciones para controlar que id_cliente y fileName tengan un valor, caso contrario return mensaje de error
+  if (!id_cliente) {
+    return res
+      .status(400)
+      .json({ estado: false, error: "id_cliente requerido" });
+  }
+  if (!archivo) {
+    return res.status(400).json({ estado: false, error: "archivo requerido" });
+  }
 
   const datosCliente = await getMapCliente(id_cliente);
-
-  // si datosClientes no tiene valor retornno res.status(500).json({ ok: false, error: error.message });
   if (!datosCliente) {
     return res.status(500).json({
-      ok: false,
+      estado: false,
       error: `No se encontraron datos del cliente: ${id_cliente}`,
     });
   }
 
-  // aca debo traer el map del cliente de twilio
-  const twilioClient = getTwilioClient(
-    datosCliente.cl_id,
-    datosCliente.cl_twl_account_sid,
-    datosCliente.cl_twl_auth_token,
+  const respuesta = await subirArchivoJson(
+    getLinkServidorDB("guardarVariablesJSON"),
+    {
+      id_cliente,
+    },
+    archivo,
   );
+  console.log("RRRRRRRRRRRRRespuesta", respuesta);
+  if (respuesta.estado == true) {
+    // llamar a la funcion getVariablesMensajesPendientes(id_cliente) y guardar el resultado en la constante respuestaVariables
 
-  // crear un objeto que contenga las variables variable_01, variable_02variable_03 y variable_04 que tengan valor asignado
-  const contentVariables = {};
-  if (variable_01) contentVariables["1"] = variable_01;
-  if (variable_02) contentVariables["2"] = variable_02;
-  if (variable_03) contentVariables["3"] = variable_03;
-  if (variable_04) contentVariables["4"] = variable_04;
-  if (variable_05) contentVariables["5"] = variable_05;
-  if (variable_06) contentVariables["6"] = variable_06;
-  // si
-  // enviar el mensaje
-  twilioClient.messages
-    .create({
-      from: `whatsapp:+${datosCliente.cl_twl_number}`,
-      contentSid: datosCliente.cl_twl_template_id,
-      contentVariables: JSON.stringify(contentVariables),
-      to: `whatsapp:+${number}`,
-    })
-    .then(async (message) => {
-      /* 
-      console.log("Message SID:", message.sid);
-      console.log("Message Status:", message.status);
-      console.log("Message Error Code:", message.errorCode);
-      console.log("Message Error Message:", message.errorMessage);
-      console.log("Message Date Created:", message.dateCreated);
-      console.log("Message Date Sent:", message.dateSent);
-      console.log("Message Date Updated:", message.dateUpdated);
-      console.log("Message To:", message.to);
-      console.log("Message From:", message.from);
-      console.log("Message Body:", message.body);
-      console.log("Message Media:", message.media);
-      console.log("Message Type:", message.type); */
+    const idProceso = respuesta.respuesta.idProceso;
+    const respuestaVariables = await getVariablesMensajesPendientes(
+      id_cliente,
+      idProceso,
+    );
+    console.log("RespuestaVariables", respuestaVariables);
+    if (respuestaVariables.respuesta.registros.length > 0) {
+      const registros = respuestaVariables.respuesta.registros;
+      for (const registro of registros) {
+        // para cada registro extraigo sus datos y envío un mensaje de whatsapp por twilio
+        const {
+          tv_variable_01,
+          tv_variable_02,
+          tv_variable_03,
+          tv_variable_04,
+          tv_variable_05,
+          tv_variable_06,
+          tv_variable_07,
+        } = registro;
 
-      const resultadoGrabarMensaje = await grabarMensaje({
-        id_mensaje: message.sid,
-        id_cliente: parseInt(id_cliente),
-        from: message.from?.replace("whatsapp:+", ""),
-        to: message.to?.replace("whatsapp:+", ""),
-        mensaje: message.body,
-        id_sender: id_sender,
+        let numero = null;
+        let id_sender = null;
 
-        // template_utilizado: datosCliente.cl_twl_template_id,
-        // variables_utilizadas: contentVariables,
-        // // estado: message.status,
-        // error_code: message.errorCode,
-        // error_message: message.errorMessage,
-        // fecha_creacion: message.dateCreated,
-        // fecha_envio: message.dateSent,
-        // fecha_actualizacion: message.dateUpdated,
-      });
-      //console.log("Resultado Grabar Mensaje:", resultadoGrabarMensaje);
 
-      const info = await getWhatsappMessageInfo(id_cliente, message.sid);
-      res.status(200).json({
-        ok: true,
-        estado: info.estado,
-        estadoTwilio: info.estadoTwilio,
-        errorCode: info.error?.codigo || null,
-        errorMessage: info.error?.mensaje || null,
-        errorMessage: info.sid,
-        info,
-      });
-
-      // agregame la programación necesaria para guardar en un archivo de texto en la misma carpeta un registro de los mensajes enviados con los siguientes datos: fecha y hora, número de destino, template utilizado, variables utilizadas, messageSid
-      const logEntry = `Fecha y Hora: ${new Date().toISOString()}, Número de Destino: ${number}, Template Utilizado: HX7658aaf942c612fe5dfa58d7d9db0f8a, Variables Utilizadas: ${JSON.stringify(
-        { 1: variable_01, 2: variable_02, 3: variable_03, 4: variable_04 },
-      )}, MessageSid: ${message.sid}, Resultado; ${info.estado} \n`;
-      fs.appendFile("message_logs.txt", logEntry, (err) => {
-        if (err) {
-          console.error("Error al guardar el registro del mensaje:", err);
+        const contentVariables = {};
+        if (id_cliente == 3000 || id_cliente == 4008) {
+          numero = tv_variable_02;
+          id_sender = tv_variable_07;;
+          if (tv_variable_01) contentVariables["1"] = tv_variable_01;
+          if (tv_variable_03) contentVariables["3"] = tv_variable_03;
+          // if (tv_variable_04) contentVariables["4"] = tv_variable_04;
+          // if (tv_variable_05) contentVariables["5"] = tv_variable_05;
+          // if (tv_variable_06) contentVariables["6"] = tv_variable_06;
+          // if (tv_variable_07) contentVariables["6"] = tv_variable_07;
+        } else {
+          if (tv_variable_01) contentVariables["1"] = tv_variable_01;
+          if (tv_variable_02) contentVariables["2"] = tv_variable_02;
+          if (tv_variable_03) contentVariables["3"] = tv_variable_03;
+          if (tv_variable_04) contentVariables["4"] = tv_variable_04;
+          if (tv_variable_05) contentVariables["5"] = tv_variable_05;
+          if (tv_variable_06) contentVariables["6"] = tv_variable_06;
+          if (tv_variable_07) contentVariables["7"] = tv_variable_07;
         }
-      });
-    })
-    .catch((error) => {
-      console.error("Error Twilio:", error);
-      res.status(500).json({ ok: false, error: error.message });
-    });
+
+        const mensajeEnviado = await sendMsg(
+          id_cliente,
+          contentVariables,
+          numero,
+          id_sender,
+        );
+        console.log("MMMMMMMMMMMMMMMMMMMMMMMMMMMMMensajeEnviado", mensajeEnviado);
+
+      }
+    }
+  }
 }
 
 export { TW_sendMessageJSON };
