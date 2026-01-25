@@ -1,9 +1,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import { uploadPDF } from "./utils/upload.js";
-
-import multer from "multer";
-import { existsSync } from "fs";
+import { uploadPDF_1038 } from "./utils/upload_1038.js";
 
 import http from "http";
 import "dotenv/config";
@@ -43,6 +41,14 @@ app.post(
 ); */
 
 app.post("/sendMsgTemplateFull", uploadPDF, (req, res) => {
+  TW_sendMessageTemplate(req, res);
+  res.json({
+    ok: true,
+    archivo: req.file,
+  });
+});
+
+app.post("/sendMsgTemplateFull_1038", uploadPDF_1038, (req, res) => {
   TW_sendMessageTemplate(req, res);
   res.json({
     ok: true,

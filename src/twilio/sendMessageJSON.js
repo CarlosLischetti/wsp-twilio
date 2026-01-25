@@ -34,7 +34,6 @@ async function TW_sendMessageJSON(req, res) {
     },
     archivo,
   );
-  console.log("RRRRRRRRRRRRRespuesta", respuesta);
   if (respuesta.estado == true) {
     // llamar a la funcion getVariablesMensajesPendientes(id_cliente) y guardar el resultado en la constante respuestaVariables
 
@@ -43,7 +42,6 @@ async function TW_sendMessageJSON(req, res) {
       id_cliente,
       idProceso,
     );
-    console.log("RespuestaVariables", respuestaVariables);
     if (respuestaVariables.respuesta.registros.length > 0) {
       const registros = respuestaVariables.respuesta.registros;
       for (const registro of registros) {
@@ -61,13 +59,12 @@ async function TW_sendMessageJSON(req, res) {
         let numero = null;
         let id_sender = null;
 
-
         const contentVariables = {};
         if (id_cliente == 3000 || id_cliente == 4008) {
           numero = tv_variable_02;
-          id_sender = tv_variable_07;;
+          id_sender = tv_variable_07;
           if (tv_variable_01) contentVariables["1"] = tv_variable_01;
-          if (tv_variable_03) contentVariables["3"] = tv_variable_03;
+          if (tv_variable_03) contentVariables["2"] = tv_variable_03;
           // if (tv_variable_04) contentVariables["4"] = tv_variable_04;
           // if (tv_variable_05) contentVariables["5"] = tv_variable_05;
           // if (tv_variable_06) contentVariables["6"] = tv_variable_06;
@@ -81,15 +78,17 @@ async function TW_sendMessageJSON(req, res) {
           if (tv_variable_06) contentVariables["6"] = tv_variable_06;
           if (tv_variable_07) contentVariables["7"] = tv_variable_07;
         }
-
+        
         const mensajeEnviado = await sendMsg(
           id_cliente,
           contentVariables,
           numero,
           id_sender,
         );
-        console.log("MMMMMMMMMMMMMMMMMMMMMMMMMMMMMensajeEnviado", mensajeEnviado);
-
+        console.log(
+          "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMensajeEnviado",
+          mensajeEnviado,
+        );
       }
     }
   }

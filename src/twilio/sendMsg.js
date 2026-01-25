@@ -11,10 +11,10 @@ async function sendMsg(id_cliente, contentVariables, to, id_sender) {
     const datosCliente = await getMapCliente(id_cliente);
 
     if (!datosCliente) {
-      return {
+      resolve({
         ok: false,
         error: `No se encontraron los datos del cliente: ${id_cliente}`,
-      };
+      });
     }
 
     const from = `whatsapp:+${datosCliente.cl_twl_number}`;
@@ -64,7 +64,7 @@ async function sendMsg(id_cliente, contentVariables, to, id_sender) {
         } catch (error) {
           console.error("Error al procesar el log:", error.message);
         }
-        return {
+        resolve({
           ok: true,
           estado: info.estado,
           estadoTwilio: info.estadoTwilio,
@@ -72,11 +72,11 @@ async function sendMsg(id_cliente, contentVariables, to, id_sender) {
           errorMessage: info.error?.mensaje || null,
           errorMessage: info.sid,
           info,
-        };
+        });
       })
       .catch((error) => {
         console.error("Error Twilio:", error);
-        return { ok: false, error: error.message };
+        resolve({ ok: false, error: error.message });
       });
   });
 }

@@ -15,7 +15,7 @@ async function TW_sendMessageTemplate(req, res) {
     id_sender,
   } = req.body;
 
-  const fileName = req.file?.filename;
+  const fileName = req.file?.path;
 
   const datosCliente = await getMapCliente(id_cliente);
 
@@ -36,7 +36,7 @@ async function TW_sendMessageTemplate(req, res) {
   if (variable_05) contentVariables["5"] = variable_05;
   if (variable_06) contentVariables["6"] = variable_06;
 
-  const mensajeEnviado = await sendMsg(id_cliente, contentVariables, number, id_sender);
+  const mensajeEnviado = await sendMsg(id_cliente, contentVariables, number, id_sender, fileName);
   res.status(200).json(mensajeEnviado);
 }
 
