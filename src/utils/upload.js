@@ -44,6 +44,7 @@ const storage = multer.diskStorage({
     const ext = path.extname(file.originalname);
     const baseName = path.basename(file.originalname, ext);
 
+    /* 
     // Nombre único para evitar sobrescrituras
     const uniqueName =
       baseName.replace(/\s+/g, "_") +
@@ -51,9 +52,9 @@ const storage = multer.diskStorage({
       Date.now() +
       "_" +
       Math.round(Math.random() * 1e6) +
-      ext;
+      ext; */
 
-    cb(null, uniqueName);
+    cb(null, file.originalname);
   },
 });
 
@@ -62,7 +63,7 @@ const storage = multer.diskStorage({
  * Solo permite PDFs
  */
 const fileFilter = (req, file, cb) => {
-  const allowedTypes = ["application/pdf", "application/json"];
+  const allowedTypes = ["application/pdf", "application/json", "text/json","image/png", "image/jpeg"];
 
   
   if (!allowedTypes.includes(file.mimetype)) {
@@ -88,6 +89,6 @@ const upload = multer({
  * Middleware listo para usar en rutas
  * Espera UN archivo con el nombre de campo "archivo"
  */
-const uploadPDF = upload.single("archivo");
+const uploadPDF = upload.single("file");
 
 export { uploadPDF };

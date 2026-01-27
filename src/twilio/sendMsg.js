@@ -5,20 +5,31 @@ import { getMapCliente } from "../global/mapClientes.js";
 import fs from "fs";
 import path from "path";
 
-async function sendMsg(id_cliente, contentVariables, to, id_sender) {
+async function sendMsg(
+  id_cliente,
+  contentVariables,
+  to,
+  id_sender,
+  id_plantilla,
+) {
   // convertir esta funcion en una promesa
   return new Promise(async (resolve) => {
     const datosCliente = await getMapCliente(id_cliente);
 
     if (!datosCliente) {
       resolve({
-        ok: false,
+        Proceso: false,
         error: `No se encontraron los datos del cliente: ${id_cliente}`,
       });
     }
 
     const from = `whatsapp:+${datosCliente.cl_twl_number}`;
-    const contentSid = datosCliente.cl_twl_template_id;
+    let contentSid = "";
+    if (id_plantilla && id_plantilla.trim() !== "") {
+      contentSid = id_plantilla;
+    } else {
+      contentSid = datosCliente.cl_twl_template_id;
+    }
 
     const twilioClient = getTwilioClient(
       datosCliente.cl_id,
@@ -65,7 +76,8 @@ async function sendMsg(id_cliente, contentVariables, to, id_sender) {
           console.error("Error al procesar el log:", error.message);
         }
         resolve({
-          ok: true,
+          proceso: true,
+          mensaje: "Mensaje enviado correctamente",
           estado: info.estado,
           estadoTwilio: info.estadoTwilio,
           errorCode: info.error?.codigo || null,
@@ -76,7 +88,7 @@ async function sendMsg(id_cliente, contentVariables, to, id_sender) {
       })
       .catch((error) => {
         console.error("Error Twilio:", error);
-        resolve({ ok: false, error: error.message });
+        resolve({ proceso: false, error: error.message });
       });
   });
 }

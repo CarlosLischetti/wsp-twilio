@@ -1,7 +1,6 @@
 import express from "express";
 import bodyParser from "body-parser";
 import { uploadPDF } from "./utils/upload.js";
-import { uploadPDF_1038 } from "./utils/upload_1038.js";
 
 import http from "http";
 import "dotenv/config";
@@ -19,41 +18,19 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
-
 app.get("/", (_, res) => {
   res.send("🟢 API WhatsApp Twilio OK");
 });
 
 app.get("/boleta/:file", servePdf);
 
-/* 
-app.post(
-  "/sendMsgTemplateFull",
-  uploadPDF.single("file"),
-  TW_sendMessageTemplate,
-); */
-
-/* 
-app.post(
-  "/sendMsgJSON_Respaldo",
-  uploadPDF.single("file"),
-  TW_sendMessageJSON,
-); */
-
 app.post("/sendMsgTemplateFull", uploadPDF, (req, res) => {
   TW_sendMessageTemplate(req, res);
-  res.json({
-    ok: true,
-    archivo: req.file,
-  });
 });
 
-app.post("/sendMsgTemplateFull_1038", uploadPDF_1038, (req, res) => {
+app.post("/sendMsgTemplate", uploadPDF, (req, res) => {
+  // De esta forma llama el cliente 1038 Adolfo Gonzales Chaves
   TW_sendMessageTemplate(req, res);
-  res.json({
-    ok: true,
-    archivo: req.file,
-  });
 });
 
 app.post("/sendMsgJSON", uploadPDF, (req, res) => {
