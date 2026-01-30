@@ -49,7 +49,7 @@ async function TW_sendMessageTemplate(req, res) {
       proceso: true,
       mensaje: `Archivo subido correctamente, pero no se envió mensaje porque t_mensaje es SOLO_ARCHIVO.`,
     });
-  } else if (t_mensaje === "POR_MENSAJE") {
+  } else /* if (t_mensaje === "POR_MENSAJE" || t_mensaje === "PLANTILLA") */ {
     const contentVariables = {};
     if (variable_01) contentVariables["1"] = variable_01;
     if (variable_02) contentVariables["2"] = variable_02;
@@ -64,6 +64,7 @@ async function TW_sendMessageTemplate(req, res) {
       number,
       id_sender,
       id_plantilla,
+      t_mensaje,
     );
 
     res.status(200).json(mensajeEnviado);

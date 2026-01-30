@@ -11,6 +11,7 @@ async function sendMsg(
   to,
   id_sender,
   id_plantilla,
+  t_mensaje
 ) {
   // convertir esta funcion en una promesa
   return new Promise(async (resolve) => {
@@ -45,6 +46,16 @@ async function sendMsg(
         to: `whatsapp:+${to}`,
       })
       .then(async (message) => {
+        const pepe = {
+          id_mensaje: message.sid,
+          id_cliente: parseInt(id_cliente),
+          from: message.from?.replace("whatsapp:+", ""),
+          to: message.to?.replace("whatsapp:+", ""),
+          mensaje: message.body,
+          id_sender: id_sender,
+          status: message.status,
+          account_id: datosCliente.cl_twl_account_sid,          
+        };
         const resultadoGrabarMensaje = await grabarMensaje({
           id_mensaje: message.sid,
           id_cliente: parseInt(id_cliente),
@@ -52,6 +63,10 @@ async function sendMsg(
           to: message.to?.replace("whatsapp:+", ""),
           mensaje: message.body,
           id_sender: id_sender,
+          status: message.status,
+          account_id: datosCliente.cl_twl_account_sid,          
+          t_mensaje: t_mensaje,
+          id_mensaje_original: message.sid
         });
         const info = await getWhatsappMessageInfo(id_cliente, message.sid);
 
