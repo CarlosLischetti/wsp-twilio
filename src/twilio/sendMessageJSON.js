@@ -16,7 +16,7 @@ async function TW_sendMessageJSON(req, res) {
       .json({ estado: false, error: "id_cliente requerido" });
   }
   if (!id_proceso && !archivo) {
-    return res.status(400).json({ estado: false, error: "archivo requerido" });
+    return res.status(400).json({ estado: false, error: "archivo requerido o id_proceso requerido" });
   }
 
   const datosCliente = await getMapCliente(id_cliente);
@@ -97,7 +97,7 @@ async function TW_sendMessageJSON(req, res) {
       );
 
       // hago una espera de 300 milisegundos antes de continuar con el bucle for que envía los mensajes
-      await new Promise((resolve) => setTimeout(resolve, 850));
+      await new Promise((resolve) => setTimeout(resolve, 900));
 
       console.log("MMMMMMMMMMMMMMMMMMMMMMMMMMMMMensajeEnviado", mensajeEnviado, new Date());
     }
