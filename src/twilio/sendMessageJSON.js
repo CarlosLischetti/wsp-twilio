@@ -98,11 +98,8 @@ async function TW_sendMessageJSON(req, res) {
 
       // hago una espera de 300 milisegundos antes de continuar con el bucle for que envía los mensajes
       await new Promise((resolve) => setTimeout(resolve, 900));
-
-      console.log("MMMMMMMMMMMMMMMMMMMMMMMMMMMMMensajeEnviado", mensajeEnviado, new Date());
     }
   }
-  console.log("CCCCCCCCCCCCCCCCCCCCCCCcuentaMensajes", cuentaMensajes);
 }
 
 export { TW_sendMessageJSON };

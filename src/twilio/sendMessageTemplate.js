@@ -13,6 +13,7 @@ async function TW_sendMessageTemplate(req, res) {
     variable_04,
     variable_05,
     variable_06,
+    variable_07,
     id_sender,
     partida,
     periodo,
@@ -57,6 +58,7 @@ async function TW_sendMessageTemplate(req, res) {
     if (variable_04) contentVariables["4"] = variable_04;
     if (variable_05) contentVariables["5"] = variable_05;
     if (variable_06) contentVariables["6"] = variable_06;
+    if (variable_07) contentVariables["7"] = variable_07;
 
     const mensajeEnviado = await sendMsg(
       id_cliente,
