@@ -16,7 +16,10 @@ async function TW_sendMessageJSON(req, res) {
       .json({ estado: false, error: "id_cliente requerido" });
   }
   if (!id_proceso && !archivo) {
-    return res.status(400).json({ estado: false, error: "archivo requerido o id_proceso requerido" });
+    return res.status(400).json({
+      estado: false,
+      error: "archivo requerido o id_proceso requerido",
+    });
   }
 
   const datosCliente = await getMapCliente(id_cliente);
@@ -60,40 +63,28 @@ async function TW_sendMessageJSON(req, res) {
         tv_variable_05,
         tv_variable_06,
         tv_variable_07,
+        tv_numero,
+        tv_id_sender,
       } = registro;
 
-      let numero = null;
-      let id_sender = null;
-
       const contentVariables = {};
-      if (id_cliente == 3000 || id_cliente == 4008) {
-        numero = tv_variable_02;
-        id_sender = tv_variable_07;
-        if (tv_variable_01) contentVariables["1"] = tv_variable_01;
-        if (tv_variable_03) contentVariables["2"] = tv_variable_03;
-        // if (tv_variable_04) contentVariables["4"] = tv_variable_04;
-        // if (tv_variable_05) contentVariables["5"] = tv_variable_05;
-        // if (tv_variable_06) contentVariables["6"] = tv_variable_06;
-        // if (tv_variable_07) contentVariables["6"] = tv_variable_07;
-      } else {
-        numero = registro.tv_numero;
-        if (tv_variable_01) contentVariables["1"] = tv_variable_01;
-        if (tv_variable_02) contentVariables["2"] = tv_variable_02;
-        if (tv_variable_03) contentVariables["3"] = tv_variable_03;
-        if (tv_variable_04) contentVariables["4"] = tv_variable_04;
-        if (tv_variable_05) contentVariables["5"] = tv_variable_05;
-        if (tv_variable_06) contentVariables["6"] = tv_variable_06;
-        if (tv_variable_07) contentVariables["7"] = tv_variable_07;
-      }
+
+      if (tv_variable_01) contentVariables["1"] = tv_variable_01;
+      if (tv_variable_02) contentVariables["2"] = tv_variable_02;
+      if (tv_variable_03) contentVariables["3"] = tv_variable_03;
+      if (tv_variable_04) contentVariables["4"] = tv_variable_04;
+      if (tv_variable_05) contentVariables["5"] = tv_variable_05;
+      if (tv_variable_06) contentVariables["6"] = tv_variable_06;
+      if (tv_variable_07) contentVariables["7"] = tv_variable_07;
 
       cuentaMensajes++;
       const mensajeEnviado = await sendMsg(
         id_cliente,
         contentVariables,
-        numero,
-        id_sender,
+        tv_numero,
+        tv_id_sender,
         null,
-        'PLANTILLA',
+        "PLANTILLA",
       );
 
       // hago una espera de 300 milisegundos antes de continuar con el bucle for que envía los mensajes
