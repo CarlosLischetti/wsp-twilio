@@ -55,7 +55,7 @@ async function TW_sendMessageJSON(req, res) {
     const registros = respuestaVariables.respuesta.registros;
     for (const registro of registros) {
       // para cada registro extraigo sus datos y envío un mensaje de whatsapp por twilio
-      const {
+      let {
         tv_variable_01,
         tv_variable_02,
         tv_variable_03,
