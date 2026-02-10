@@ -8,6 +8,11 @@ import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
 import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
 
+
+
+import { getMensajes } from "./twilio/getMensajes.js";
+
+
 const app = express();
 
 // Configurar body-parser PARA JSON
@@ -39,6 +44,10 @@ app.post("/sendMsgJSON", uploadPDF, (req, res) => {
     ok: true,
     archivo: req.file,
   });
+});
+
+app.post("/getMensajes", (req, res) => {
+  getMensajes(req, res);
 });
 
 //app.get("/messages/:sid", TW_getMessageStatus);
