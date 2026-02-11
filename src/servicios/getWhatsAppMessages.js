@@ -38,8 +38,12 @@ export async function getWhatsAppMessages({
     pageSize,
   };
 
-  if (from) filters.from = from;
-  if (to) filters.to = to;
+  if (from) {
+    filters.from = `whatsapp:+${from}`;
+  }
+  if (to) {
+    filters.to = `whatsapp:+${to}`;
+  }
   if (startDate) filters.dateSentAfter = startDate;
   if (endDate) filters.dateSentBefore = endDate;
   if (cursor) filters.pageToken = cursor;
@@ -48,9 +52,7 @@ export async function getWhatsAppMessages({
 
   const messages = page.instances
     .filter(
-      (m) =>
-        m.from?.startsWith("whatsapp:") ||
-        m.to?.startsWith("whatsapp:")
+      (m) => m.from?.startsWith("whatsapp:") || m.to?.startsWith("whatsapp:"),
     )
     .map((m) => ({
       id: m.sid,

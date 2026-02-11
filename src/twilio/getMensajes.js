@@ -1,18 +1,46 @@
 import { getWhatsAppMessages } from "../servicios/getWhatsAppMessages.js";
 
 async function getMensajes(req, res) {
+  let { id_cliente, from, to, fecha_inicial, fecha_final, pageSize, cursor } =
+    req.body;
+  let accountSid = "";
+  let authToken = "";
+  if (id_cliente == 4008) {
+    accountSid = "AC27f268eba2a43ba7482f04a637885fba";
+    authToken = "ddb8cc4e6905989d96929c53fc260713";
+  }
+
+  if (!fecha_inicial) {
+    fecha_inicial = "2026-01-01";
+  }
+  if (!fecha_final) {
+    fecha_final = new Date().toISOString().split("T")[0];
+  }
+
+  /* 
   const data = await getWhatsAppMessages({
-    accountSid: "AC27f268eba2a43ba7482f04a637885fba",
-    authToken: "ddb8cc4e6905989d96929c53fc260713",
-    from: "whatsapp:+5491156067441",
-    to: "whatsapp:+5491124663344",
-    startDate: new Date("2026-02-01"),
-    endDate: new Date("2026-02-12"),
+    accountSid: accountSid,
+    authToken: authToken,
+    from: `whatsapp:+${from}`,
+    to: `whatsapp:+${to}`,
+    startDate: new Date(fecha_inicial),
+    endDate: new Date(fecha_final),
+  }); */
+  const data = await getWhatsAppMessages({
+    accountSid: accountSid,
+    authToken: authToken,
+    from: from,
+    to: to,
+    startDate: new Date(fecha_inicial),
+    endDate: new Date(fecha_final),
+    pageSize,
+    cursor,
   });
+
   // console.log(JSON.stringify(data, null, 2));
-  
+
   res.json({
-    data
+    data,
   });
 }
 export { getMensajes };
