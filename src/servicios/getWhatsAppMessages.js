@@ -66,6 +66,10 @@ export async function getWhatsAppMessages({
       errorMessage: m.errorMessage,
       sentAt: m.dateSent,
       createdAt: m.dateCreated,
+      price_mt: m.price || 0.000,  // convertir esta linea para que muestre m.price como un importe con formato 0.000 sin comillas ni signo negativo
+      price: m.price ? Math.abs(parseFloat(m.price)) : 0.000,      
+      price_tw: 0.005,
+      priceUnit: m.priceUnit,
     }));
 
   return {

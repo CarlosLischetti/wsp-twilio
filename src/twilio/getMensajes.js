@@ -8,6 +8,9 @@ async function getMensajes(req, res) {
   if (id_cliente == 4008) {
     accountSid = "AC27f268eba2a43ba7482f04a637885fba";
     authToken = "ddb8cc4e6905989d96929c53fc260713";
+  } else if (id_cliente == 1038) {
+    accountSid = "ACc0167f77b12b73455f4b91c29547ca8e";
+    authToken = "9afca29e09b4ccd8e488791062365ff6";
   }
 
   if (!fecha_inicial) {
