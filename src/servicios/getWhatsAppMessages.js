@@ -45,7 +45,7 @@ export async function getWhatsAppMessages({
     filters.to = `whatsapp:+${to}`;
   }
 
-  filters.from = `whatsapp:+5493584839142`;
+  // filters.from = `whatsapp:+5493584839142`;
 
   if (startDate) filters.dateSentAfter = startDate;
   if (endDate) filters.dateSentBefore = endDate;

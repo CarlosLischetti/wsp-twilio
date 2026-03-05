@@ -67,6 +67,10 @@ async function TW_sendMessageJSON(req, res) {
         tv_id_sender,
       } = registro;
 
+      if (id_cliente == 4008) {
+        tv_variable_02 = tv_variable_02.trim().replace(/\s+/g, " ");
+      }
+
       const contentVariables = {};
 
       if (tv_variable_01) contentVariables["1"] = tv_variable_01;
