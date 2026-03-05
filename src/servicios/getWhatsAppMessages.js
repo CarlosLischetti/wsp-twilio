@@ -44,6 +44,9 @@ export async function getWhatsAppMessages({
   if (to) {
     filters.to = `whatsapp:+${to}`;
   }
+
+  filters.from = `whatsapp:+5493584839142`;
+
   if (startDate) filters.dateSentAfter = startDate;
   if (endDate) filters.dateSentBefore = endDate;
   if (cursor) filters.pageToken = cursor;
@@ -66,8 +69,8 @@ export async function getWhatsAppMessages({
       errorMessage: m.errorMessage,
       sentAt: m.dateSent,
       createdAt: m.dateCreated,
-      price_mt: m.price || 0.000,  // convertir esta linea para que muestre m.price como un importe con formato 0.000 sin comillas ni signo negativo
-      price: m.price ? Math.abs(parseFloat(m.price)) : 0.000,      
+      price_mt: m.price || 0.0, // convertir esta linea para que muestre m.price como un importe con formato 0.000 sin comillas ni signo negativo
+      price: m.price ? Math.abs(parseFloat(m.price)) : 0.0,
       price_tw: 0.005,
       priceUnit: m.priceUnit,
     }));

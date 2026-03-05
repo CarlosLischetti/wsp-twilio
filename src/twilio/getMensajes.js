@@ -11,6 +11,9 @@ async function getMensajes(req, res) {
   } else if (id_cliente == 1038) {
     accountSid = "ACc0167f77b12b73455f4b91c29547ca8e";
     authToken = "9afca29e09b4ccd8e488791062365ff6";
+  } else if (id_cliente == 3072) {
+    accountSid = "ACc0167f77b12b73455f4b91c29547ca8e";
+    authToken = "9afca29e09b4ccd8e488791062365ff6";
   }
 
   if (!fecha_inicial) {
