@@ -93,3 +93,4 @@ message_logs.txt
 *.json
 .env
 .vscode/launch.json
+*.json
