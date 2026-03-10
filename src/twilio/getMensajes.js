@@ -25,16 +25,6 @@ async function getMensajes(req, res) {
   if (!fecha_final) {
     fecha_final = new Date().toISOString().split("T")[0];
   }
-
-  /* 
-  const data = await getWhatsAppMessages({
-    accountSid: accountSid,
-    authToken: authToken,
-    from: `whatsapp:+${from}`,
-    to: `whatsapp:+${to}`,
-    startDate: new Date(fecha_inicial),
-    endDate: new Date(fecha_final),
-  }); */
   const data = await getWhatsAppMessages({
     accountSid: accountSid,
     authToken: authToken,

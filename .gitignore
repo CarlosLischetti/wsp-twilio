@@ -95,3 +95,4 @@ message_logs.txt
 .vscode/launch.json
 *.json
 *.map
+*.xlsx

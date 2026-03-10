@@ -52,15 +52,13 @@ app.post("/getMensajes", (req, res) => {
 
 app.post("/getMensajesTwilio", async (req, res) => {
   const {
-    accountSid,
-    authToken,
     fecha_inicial,
     fecha_final,
     from,
     to,
     output = "twilio_whatsapp_messages.xlsx",
   } = req.body;
-  const respuestaTwilio = await exportTwilioWhatsAppMessages({ accountSid, authToken, fecha_inicial, fecha_final, from, to, output });
+  const respuestaTwilio = await exportTwilioWhatsAppMessages({ fecha_inicial, fecha_final, from, to, output });
   res.json(respuestaTwilio);
 });
 
