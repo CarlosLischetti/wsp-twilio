@@ -38,6 +38,11 @@ async function sendMsg(
       datosCliente.cl_twl_auth_token,
     );
 
+    /* if (id_cliente == 1038){
+      resolve({ proceso: false, error: 'Terminadoooooooooooo' });}
+    else */
+    
+    console.log('Variables de contenido:', contentSid, contentVariables);
     twilioClient.messages
       .create({
         from: from,
@@ -54,7 +59,7 @@ async function sendMsg(
           mensaje: message.body,
           id_sender: id_sender,
           status: message.status,
-          account_id: datosCliente.cl_twl_account_sid,          
+          account_id: datosCliente.cl_twl_account_sid,
         };
         const resultadoGrabarMensaje = await grabarMensaje({
           id_mensaje: message.sid,
@@ -64,7 +69,7 @@ async function sendMsg(
           mensaje: message.body,
           id_sender: id_sender,
           status: message.status,
-          account_id: datosCliente.cl_twl_account_sid,          
+          account_id: datosCliente.cl_twl_account_sid,
           t_mensaje: t_mensaje,
           id_mensaje_original: message.sid
         });

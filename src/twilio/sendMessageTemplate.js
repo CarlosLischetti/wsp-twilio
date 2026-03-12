@@ -27,10 +27,12 @@ async function TW_sendMessageTemplate(req, res) {
   if (!t_mensaje) {
     t_mensaje = "POR_MENSAJE";
   }
+  
+  
   if (id_cliente == 1038) {
-    variable_01 = periodo;
-    variable_02 = partida;
-    variable_03 = tasa;
+    // variable_01 = periodo;
+    // variable_02 = partida;
+    // variable_03 = tasa;
     variable_04 = req.file?.originalname;
   }
 
