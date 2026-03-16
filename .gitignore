@@ -96,3 +96,4 @@ message_logs.txt
 *.json
 *.map
 *.xlsx
+*.json
