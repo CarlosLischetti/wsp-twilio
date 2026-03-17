@@ -206,6 +206,7 @@ async function exportTwilioWhatsAppMessages(
     { header: "Estado", key: "status", width: 15 },
     { header: "Mensaje", key: "body", width: 70 },
     { header: "Precio", key: "price", width: 15 }, // Formato numérico con 3 decimales
+    { header: "Precio_Rl", key: "priceRl", width: 15 }, // Formato numérico con 3 decimales
     { header: "Código Error", key: "errorCode", width: 12 },
   ];
 
@@ -217,6 +218,7 @@ async function exportTwilioWhatsAppMessages(
 
   // Aplicar formato numérico con 3 decimales a la columna Precio
   sheet.getColumn("price").numFmt = "#,##0.000";
+  sheet.getColumn("priceRl").numFmt = "#,##0.000";
 
   let processed = 0;
   let totalPrice = 0;
@@ -246,9 +248,10 @@ async function exportTwilioWhatsAppMessages(
         let precio = rowData.price || 0;
         if (precio < 0.005) {
           precio = 0.005;
-        }        
-        
-        precio = precio * (indice/100 + 1);
+        }
+
+        precio = precio * (indice / 100 + 1);
+        rowData.priceRl = parseFloat(rowData.price.toFixed(3));
         rowData.price = parseFloat(precio.toFixed(3)); // Asegurar formato numérico con 3 decimales
         const row = sheet.addRow(rowData);
         row.commit();
@@ -265,11 +268,11 @@ async function exportTwilioWhatsAppMessages(
     // ESTRATEGIA 1: División por rangos de fechas (procesamiento paralelo)
     if (useParallel && fecha_inicial && fecha_final) {
       /* 
-      console.log("\n📊 Usando procesamiento paralelo por rangos de fechas"); */
+        console.log("\n📊 Usando procesamiento paralelo por rangos de fechas"); */
 
       const ranges = splitDateRange(fecha_inicial, fecha_final, parallelChunks);
       /* 
-      console.log(`Dividido en ${ranges.length} rangos para procesamiento paralelo`); */
+        console.log(`Dividido en ${ranges.length} rangos para procesamiento paralelo`); */
 
       // Crear archivos temporales para cada rango
       const rangePromises = ranges.map(async (range, index) => {
@@ -277,7 +280,7 @@ async function exportTwilioWhatsAppMessages(
         tempFiles.push(tempFile);
 
         /* 
-        console.log(`Rango ${index + 1}: ${range.start} a ${range.end}`); */
+          console.log(`Rango ${index + 1}: ${range.start} a ${range.end}`); */
 
         const rangeFilters = {
           ...baseFilters,
@@ -420,10 +423,10 @@ async function exportTwilioWhatsAppMessages(
     await flushBatch(true);
 
     /* 
-    console.log(`\n✅ Procesamiento completado:`);
-    console.log(`   - Total mensajes: ${processed}`);
-    console.log(`   - Total páginas: ${totalPages}`);
-    console.log(`   - Memoria final: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB`); */
+      console.log(`\n✅ Procesamiento completado:`);
+      console.log(`   - Total mensajes: ${processed}`);
+      console.log(`   - Total páginas: ${totalPages}`);
+      console.log(`   - Memoria final: ${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)} MB`); */
   } catch (error) {
     console.error("❌ ERROR durante la obtención de mensajes:", error);
 
@@ -473,7 +476,7 @@ async function exportTwilioWhatsAppMessages(
 
   // Finalizar workbook
   /* 
-  console.log("\n💾 Guardando archivo Excel..."); */
+    console.log("\n💾 Guardando archivo Excel..."); */
   try {
     await sheet.commit();
     await workbook.commit();
@@ -483,9 +486,9 @@ async function exportTwilioWhatsAppMessages(
     const fileSizeMB = (stats.size / (1024 * 1024)).toFixed(2);
 
     /* 
-    console.log(`✅ Archivo guardado: ${output}`);
-    console.log(`   - Tamaño: ${fileSizeMB} MB`);
-    console.log(`   - Registros: ${processed}`); */
+      console.log(`✅ Archivo guardado: ${output}`);
+      console.log(`   - Tamaño: ${fileSizeMB} MB`);
+      console.log(`   - Registros: ${processed}`); */
   } catch (error) {
     console.error("Error al guardar el archivo Excel:", error);
     throw error;
@@ -521,10 +524,10 @@ async function exportTwilioWhatsAppMessages(
   }
 
   /* 
-  console.log("\n" + "=".repeat(60));
-  console.log("EXPORTACIÓN COMPLETADA");
-  console.log("=".repeat(60));
-  console.log(result); */
+    console.log("\n" + "=".repeat(60));
+    console.log("EXPORTACIÓN COMPLETADA");
+    console.log("=".repeat(60));
+    console.log(result); */
 
   return result;
 }
