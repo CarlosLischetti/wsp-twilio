@@ -7,7 +7,7 @@ import "dotenv/config";
 import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
 import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
-import {exportTwilioWhatsAppMessages} from "./twilio/twilioExport.js";
+import { exportTwilioWhatsAppMessages } from "./twilio/twilioExport.js";
 
 
 import { getMensajes } from "./twilio/getMensajes.js";
@@ -52,13 +52,15 @@ app.post("/getMensajes", (req, res) => {
 
 app.post("/getMensajesTwilio", async (req, res) => {
   const {
+    id_cliente,
     fecha_inicial,
     fecha_final,
     from,
     to,
-    output = "twilio_whatsapp_messages.xlsx",
+    indice,
+    outputFile = "twilio_whatsapp_messages.xlsx",
   } = req.body;
-  const respuestaTwilio = await exportTwilioWhatsAppMessages({ fecha_inicial, fecha_final, from, to, output });
+  const respuestaTwilio = await exportTwilioWhatsAppMessages(id_cliente, fecha_inicial, fecha_final, from, to, indice, outputFile );
   res.json(respuestaTwilio);
 });
 
