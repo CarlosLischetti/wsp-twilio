@@ -116,6 +116,41 @@ async function exportTwilioWhatsAppMessages(
     return { estado: false, error: `Indice debe ser un número válido` };
   }
 
+  if (output === "") {
+    if (fecha_inicial) {
+      // le asigno a la variable output el nombre del archivo con año y mes de la fecha inicial, ejemplo: twilio_whatsapp_messages_2024-01.xlsx
+      const dateObj = new Date(fecha_inicial);
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth() + 1).padStart(2, "0");
+      output = `${process.env.CARPETA_ARCHIVOS}/Planillas/${id_cliente}_msg`;
+      
+      
+      
+      
+      
+      
+      // Esto solamente vale si el nro de from es el mismo asignado al cliente, AGREGARLO !!!
+
+
+
+
+
+
+      if (from != '' && to == '') {
+        output += `_sal`;
+      } else if (from == '' && to != '') {
+        output += `_ent`;
+      }
+      output += `_${year}${month}.xlsx`;
+    } else {
+      output = `${process.env.CARPETA_ARCHIVOS}/Planillas/${id_cliente}_msg_${Date.now()}.xlsx`;
+    }
+  }
+
+  if (output && !output.endsWith(".xlsx")) {
+    output += ".xlsx";
+  }
+
   // Opciones de optimización
   const {
     batchSize = 500, // Tamaño de lote para escritura en Excel
@@ -171,9 +206,6 @@ async function exportTwilioWhatsAppMessages(
   Object.keys(baseFilters).forEach(
     (key) => baseFilters[key] === undefined && delete baseFilters[key],
   );
-
-  /* 
-  console.log("Filtros base:", baseFilters); */
 
   // Configurar Excel con opciones de rendimiento
   const workbook = new ExcelJS.stream.xlsx.WorkbookWriter({
@@ -267,7 +299,7 @@ async function exportTwilioWhatsAppMessages(
   try {
     // ESTRATEGIA 1: División por rangos de fechas (procesamiento paralelo)
     if (useParallel && fecha_inicial && fecha_final) {
-      /* 
+      /* outputFile
         console.log("\n📊 Usando procesamiento paralelo por rangos de fechas"); */
 
       const ranges = splitDateRange(fecha_inicial, fecha_final, parallelChunks);
@@ -433,7 +465,7 @@ async function exportTwilioWhatsAppMessages(
     if (savePartialOnError) {
       console.log("Intentando guardar archivo parcial...");
       await flushBatch(true);
-      await sheet.commit();
+      sheet.commit();
       await workbook.commit();
       console.log(`Archivo parcial guardado: ${output}`);
     }
@@ -478,7 +510,7 @@ async function exportTwilioWhatsAppMessages(
   /* 
     console.log("\n💾 Guardando archivo Excel..."); */
   try {
-    await sheet.commit();
+    sheet.commit();
     await workbook.commit();
 
     // Obtener tamaño del archivo

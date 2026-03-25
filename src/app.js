@@ -8,10 +8,19 @@ import { TW_sendMessageTemplate } from "./twilio/sendMessageTemplate.js";
 import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
 import { exportTwilioWhatsAppMessages } from "./twilio/twilioExport.js";
-
-
 import { getMensajes } from "./twilio/getMensajes.js";
+import fs from "fs";
 
+const CARPETA_ARCHIVOS = process.env.CARPETA_ARCHIVOS;
+// Crear carpeta de archivos si no existe
+if (!fs.existsSync(CARPETA_ARCHIVOS)) {
+  fs.mkdirSync(CARPETA_ARCHIVOS, { recursive: true });
+  console.log(`Carpeta creada: ${CARPETA_ARCHIVOS}`);
+}
+if (!fs.existsSync(`${CARPETA_ARCHIVOS}/Planillas`)) {
+  fs.mkdirSync(`${CARPETA_ARCHIVOS}/Planillas`, { recursive: true });
+  console.log(`Carpeta creada: ${CARPETA_ARCHIVOS}/Planillas`);
+}
 
 const app = express();
 
