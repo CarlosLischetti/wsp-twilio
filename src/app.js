@@ -9,10 +9,12 @@ import { TW_sendMessageJSON } from "./twilio/sendMessageJSON.js";
 import { servePdf } from "./routes/publicPdf.js";
 import { exportTwilioWhatsAppMessages } from "./twilio/twilioExport.js";
 import { getMensajes } from "./twilio/getMensajes.js";
+import { getWhatsappMessageInfo } from "./twilio/getWhatsappMessageInfo.js";
 import fs from "fs";
 
 const CARPETA_ARCHIVOS = process.env.CARPETA_ARCHIVOS;
 // Crear carpeta de archivos si no existe
+/* 
 if (!fs.existsSync(CARPETA_ARCHIVOS)) {
   fs.mkdirSync(CARPETA_ARCHIVOS, { recursive: true });
   console.log(`Carpeta creada: ${CARPETA_ARCHIVOS}`);
@@ -20,7 +22,7 @@ if (!fs.existsSync(CARPETA_ARCHIVOS)) {
 if (!fs.existsSync(`${CARPETA_ARCHIVOS}/Planillas`)) {
   fs.mkdirSync(`${CARPETA_ARCHIVOS}/Planillas`, { recursive: true });
   console.log(`Carpeta creada: ${CARPETA_ARCHIVOS}/Planillas`);
-}
+} */
 
 const app = express();
 
@@ -43,7 +45,6 @@ app.post("/sendMsgTemplateFull", uploadPDF, (req, res) => {
 });
 
 app.post("/sendMsgTemplate", uploadPDF, (req, res) => {
-  // De esta forma llama el cliente 1038 Adolfo Gonzales Chaves
   TW_sendMessageTemplate(req, res);
 });
 
@@ -69,8 +70,22 @@ app.post("/getMensajesTwilio", async (req, res) => {
     indice,
     outputFile = "twilio_whatsapp_messages.xlsx",
   } = req.body;
-  const respuestaTwilio = await exportTwilioWhatsAppMessages(id_cliente, fecha_inicial, fecha_final, from, to, indice, outputFile );
+  const respuestaTwilio = await exportTwilioWhatsAppMessages(
+    id_cliente,
+    fecha_inicial,
+    fecha_final,
+    from,
+    to,
+    indice,
+    outputFile,
+  );
   res.json(respuestaTwilio);
+});
+
+app.post("/getMensajeEstado", async (req, res) => {
+  const { id_cliente, messageSid } = req.body;
+  const mensajeEstado = await getWhatsappMessageInfo(id_cliente, messageSid);
+  res.json(mensajeEstado);
 });
 
 //app.get("/messages/:sid", TW_getMessageStatus);

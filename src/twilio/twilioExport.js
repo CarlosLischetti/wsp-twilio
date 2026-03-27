@@ -2,6 +2,7 @@
 import twilio from "twilio";
 import ExcelJS from "exceljs";
 import { getMapCliente } from "../global/mapClientes.js";
+import {convertirStringADate} from "../../../funciones/fncCnv.js";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -118,11 +119,20 @@ async function exportTwilioWhatsAppMessages(
 
   if (output === "") {
     if (fecha_inicial) {
-      // le asigno a la variable output el nombre del archivo con año y mes de la fecha inicial, ejemplo: twilio_whatsapp_messages_2024-01.xlsx
-      const dateObj = new Date(fecha_inicial);
+      const dateObj = convertirStringADate(fecha_inicial);
       const year = dateObj.getFullYear();
       const month = String(dateObj.getMonth() + 1).padStart(2, "0");
       output = `${process.env.CARPETA_ARCHIVOS}/Planillas/${id_cliente}_msg`;
+      
+      
+      
+
+
+      /* 
+      const dateObj = new Date(fecha_inicial);
+      const year = dateObj.getFullYear();
+      const month = String(dateObj.getMonth()).padStart(2, "0");
+      output = `${process.env.CARPETA_ARCHIVOS}/Planillas/${id_cliente}_msg`; */
       
       
       

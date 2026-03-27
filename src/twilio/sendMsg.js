@@ -73,7 +73,7 @@ async function sendMsg(
           t_mensaje: t_mensaje,
           id_mensaje_original: message.sid
         });
-        const info = await getWhatsappMessageInfo(id_cliente, message.sid);
+        const info = await getWhatsappMessageInfo(id_cliente, message.sid, twilioClient);
 
         // Modificar el siguiente bloque try/catch para que el archivo de log se grabe en la carpeta log ubicada en la raiz del proyecto y el nombre del log esté formado año y mes de la fecha en curso
         const now = new Date();
