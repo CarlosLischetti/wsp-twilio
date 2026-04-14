@@ -39,6 +39,13 @@ async function TW_sendMessageTemplate(req, res) {
   const fileName = req.file?.path;
 
   const datosCliente = await getMapCliente(id_cliente);
+  if (!datosCliente) {
+    return res.status(500).json({
+      proceso: false,
+      error: `No se encontraron datos del cliente: ${id_cliente}`,
+    });
+  }
+
 
   // si datosClientes no tiene valor retornno res.status(500).json({ ok: false, error: error.message });
   if (!id_cliente) {

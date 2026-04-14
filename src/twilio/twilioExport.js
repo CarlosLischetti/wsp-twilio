@@ -160,7 +160,7 @@ async function exportTwilioWhatsAppMessages(
   if (output && !output.endsWith(".xlsx")) {
     output += ".xlsx";
   }
-
+  
   // Opciones de optimización
   const {
     batchSize = 500, // Tamaño de lote para escritura en Excel
@@ -194,7 +194,7 @@ async function exportTwilioWhatsAppMessages(
       error: `No se encontraron datos del cliente: ${id_cliente}`,
     };
   }
-
+  
   const accountSid = datosCliente.cl_twl_account_sid;
   const authToken = datosCliente.cl_twl_auth_token;
 
@@ -204,7 +204,7 @@ async function exportTwilioWhatsAppMessages(
 
   // Inicializar cliente de Twilio
   const client = twilio(accountSid, authToken);
-
+  
   // Preparar filtros base
   const baseFilters = {
     dateSentAfter: fecha_inicial,
@@ -279,7 +279,7 @@ async function exportTwilioWhatsAppMessages(
     }
     return false;
   };
-
+  
   // Función para escribir lote en Excel
   const flushBatch = async (force = false) => {
     if (batchBuffer.length >= batchSize || (force && batchBuffer.length > 0)) {
@@ -482,7 +482,7 @@ async function exportTwilioWhatsAppMessages(
 
     throw error;
   }
-
+  
   // Agregar fila de total si se solicitó
   if (includeTotalRow && processed > 0) {
     console.log("\n💰 Agregando fila de total...");
@@ -515,10 +515,7 @@ async function exportTwilioWhatsAppMessages(
       console.error("Error al agregar fila de total:", error);
     }
   }
-
-  // Finalizar workbook
-  /* 
-    console.log("\n💾 Guardando archivo Excel..."); */
+  
   try {
     sheet.commit();
     await workbook.commit();
@@ -561,6 +558,7 @@ async function exportTwilioWhatsAppMessages(
     },
   };
 
+  // Agregar fila de total si se solicitó
   if (includeTotalRow) {
     result.total = totalPrice;
   }

@@ -2,6 +2,7 @@ import path from "path";
 import fs from "fs";
 import { ejecutarAPI } from "../utils/axios.js";
 import { getLinkServidorDB } from "../utils/getLinkServidorDB.js";
+import { ReassignedNumberParameters } from "twilio/lib/rest/lookups/v2/query.js";
 
 // crear un map para guardar los datos de los clientes en un objeto
 const clientes = new Map();
@@ -22,14 +23,13 @@ const getMapCliente = async (id_cliente) => {
       archivo: "",
     });
 
-    // defino la constante folder y le asigno el path completo de la raiz del proyecto y le agrego "/log"
-    const folder = path.join(process.cwd(), `log/${id_cliente}`);
-    // si no existe la carpeta folder la creo
-    if (!fs.existsSync(folder)) {
-      fs.mkdirSync(folder, { recursive: true });
-    }
-
-    if (respuesta.estado) {
+    if (respuesta.estado && respuesta.respuesta.registros[0].cl_twl_account_sid) {
+      // defino la constante folder y le asigno el path completo de la raiz del proyecto y le agrego "/log"
+      const folder = path.join(process.cwd(), `log/${id_cliente}`);
+      // si no existe la carpeta folder la creo
+      if (!fs.existsSync(folder)) {
+        fs.mkdirSync(folder, { recursive: true });
+      }
       setMapCliente(id_cliente, respuesta.respuesta.registros[0]);
       return respuesta.respuesta.registros[0];
     } else {
