@@ -65,6 +65,7 @@ async function TW_sendMessageJSON(req, res) {
         tv_variable_07,
         tv_numero,
         tv_id_sender,
+        id_plantilla
       } = registro;
 
       if (id_cliente == 4008) {
@@ -87,7 +88,7 @@ async function TW_sendMessageJSON(req, res) {
         contentVariables,
         tv_numero,
         tv_id_sender,
-        null,
+        id_plantilla,
         "PLANTILLA",
       );
 

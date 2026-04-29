@@ -1,0 +1,1 @@
+﻿wsp.exe -tipoenvio=TEMPLATE -number=5493415027238 -id_plantilla="HX898fc5b7ac2cdc73346d8c5d129c6fbc" -variable_01="04/05" -variable_02="Jorge Cureta" -variable_03="Traumatología"
