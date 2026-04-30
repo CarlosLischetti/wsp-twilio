@@ -42,7 +42,6 @@ async function sendMsg(
       resolve({ proceso: false, error: 'Terminadoooooooooooo' });}
     else */
     
-    console.log('Variables de contenido:', contentSid, contentVariables);
     twilioClient.messages
       .create({
         from: from,

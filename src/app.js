@@ -49,11 +49,11 @@ app.post("/sendMsgTemplate", uploadPDF, (req, res) => {
 });
 
 app.post("/sendMsgJSON", uploadPDF, (req, res) => {
-  TW_sendMessageJSON(req, res);
+  TW_sendMessageJSON(req, res);/* 
   res.json({
     ok: true,
     archivo: req.file,
-  });
+  }); */
 });
 
 app.post("/getMensajes", (req, res) => {

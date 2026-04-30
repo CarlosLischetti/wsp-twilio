@@ -96,6 +96,10 @@ async function TW_sendMessageJSON(req, res) {
       await new Promise((resolve) => setTimeout(resolve, 900));
     }
   }
+      return res.status(200).json({
+      estado: true,
+      error: null,
+    });
 }
 
 export { TW_sendMessageJSON };
