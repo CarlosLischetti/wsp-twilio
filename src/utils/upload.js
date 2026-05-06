@@ -43,7 +43,7 @@ const storage = multer.diskStorage({
   filename: (req, file, cb) => {
     const ext = path.extname(file.originalname);
     const baseName = path.basename(file.originalname, ext);
-
+    
     /* 
     // Nombre único para evitar sobrescrituras
     const uniqueName =
@@ -89,6 +89,7 @@ const upload = multer({
  * Middleware listo para usar en rutas
  * Espera UN archivo con el nombre de campo "archivo"
  */
+console.log("Middleware__subida_de_archivos_configurado_correctamente", upload);
 const uploadPDF = upload.single("file");
 
 export { uploadPDF };

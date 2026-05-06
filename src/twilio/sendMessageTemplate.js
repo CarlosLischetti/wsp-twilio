@@ -60,6 +60,10 @@ async function TW_sendMessageTemplate(req, res) {
       mensaje: `Archivo subido correctamente, pero no se envió mensaje porque t_mensaje es SOLO_ARCHIVO.`,
     });
   } else /* if (t_mensaje === "POR_MENSAJE" || t_mensaje === "PLANTILLA") */ {
+    if (id_cliente == 3000 || id_cliente == 3034) {
+      // cambio el contenido de la variable variable_01 a minuscula
+      variable_01 = variable_01.toLowerCase();
+    }
     const contentVariables = {};
     if (variable_01) contentVariables["1"] = variable_01;
     if (variable_02) contentVariables["2"] = variable_02;
@@ -68,9 +72,6 @@ async function TW_sendMessageTemplate(req, res) {
     if (variable_05) contentVariables["5"] = variable_05;
     if (variable_06) contentVariables["6"] = variable_06;
     if (variable_07) contentVariables["7"] = variable_07;
-
-    console.log('0000001_Contentvarianles', contentVariables);
-    
 
     const mensajeEnviado = await sendMsg(
       id_cliente,

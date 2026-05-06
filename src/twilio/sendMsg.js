@@ -41,7 +41,6 @@ async function sendMsg(
     /* if (id_cliente == 1038){
       resolve({ proceso: false, error: 'Terminadoooooooooooo' });}
     else */
-    console.log(`000000_Iniciando_envio_de_mensaje_para_cliente: ${id_cliente}, to: ${to}, contentSid: ${contentSid}, contentVariables: ${JSON.stringify(contentVariables)}`);
     twilioClient.messages
       .create({
         from: from,
