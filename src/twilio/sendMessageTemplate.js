@@ -69,6 +69,9 @@ async function TW_sendMessageTemplate(req, res) {
     if (variable_06) contentVariables["6"] = variable_06;
     if (variable_07) contentVariables["7"] = variable_07;
 
+    console.log('0000001_Contentvarianles', contentVariables);
+    
+
     const mensajeEnviado = await sendMsg(
       id_cliente,
       contentVariables,

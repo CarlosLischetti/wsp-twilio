@@ -51,10 +51,11 @@ async function TW_sendMessageJSON(req, res) {
     idProceso,
   );
   let cuentaMensajes = 0;
+  console.log(`000001_Cantidad_de_mensajes_a_enviar: ${respuestaVariables.respuesta.registros.length}`);
   if (respuestaVariables.respuesta.registros.length > 0) {
     const registros = respuestaVariables.respuesta.registros;
     for (const registro of registros) {
-      // para cada registro extraigo sus datos y envío un mensaje de whatsapp por twilio
+      console.log(`000002_Enviando_mensaje_numero: ${cuentaMensajes + 1}`, registro);
       let {
         tv_variable_01,
         tv_variable_02,
@@ -63,9 +64,12 @@ async function TW_sendMessageJSON(req, res) {
         tv_variable_05,
         tv_variable_06,
         tv_variable_07,
+        tv_variable_08,
+        tv_variable_09,
+        tv_variable_10,
         tv_numero,
         tv_id_sender,
-        id_plantilla
+        tv_id_plantilla
       } = registro;
 
       if (id_cliente == 4008) {
@@ -80,18 +84,22 @@ async function TW_sendMessageJSON(req, res) {
       if (tv_variable_04) contentVariables["4"] = tv_variable_04;
       if (tv_variable_05) contentVariables["5"] = tv_variable_05;
       if (tv_variable_06) contentVariables["6"] = tv_variable_06;
-      if (tv_variable_07) contentVariables["7"] = tv_variable_07;
-
+      if (tv_variable_07) contentVariables["7"] = tv_variable_07;      if (tv_variable_08) contentVariables["8"] = tv_variable_08;
+      if (tv_variable_08) contentVariables["8"] = tv_variable_08;
+      if (tv_variable_09) contentVariables["9"] = tv_variable_09;
+      if (tv_variable_10) contentVariables["10"] = tv_variable_10;
+      
+      console.log(`000003_Contenido_de_variables_para_mensaje_numero_${cuentaMensajes + 1}:`, contentVariables, tv_id_plantilla);
       cuentaMensajes++;
       const mensajeEnviado = await sendMsg(
         id_cliente,
         contentVariables,
         tv_numero,
         tv_id_sender,
-        id_plantilla,
+        tv_id_plantilla,
         "PLANTILLA",
       );
-
+      console.log(`000004_Respuesta_al_enviar_mensaje_numero_${cuentaMensajes}:`, mensajeEnviado);
       // hago una espera de 300 milisegundos antes de continuar con el bucle for que envía los mensajes
       await new Promise((resolve) => setTimeout(resolve, 900));
     }
