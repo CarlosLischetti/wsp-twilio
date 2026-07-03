@@ -97,3 +97,4 @@ message_logs.txt
 *.map
 *.xlsx
 *.txt
+.env
