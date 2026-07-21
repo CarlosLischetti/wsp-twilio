@@ -12,8 +12,8 @@
         "<node_internals>/**"
       ],
       "program": "${workspaceFolder}/src/app.js",
-      //"runtimeExecutable": "/home/caio/.nvm/versions/node/v24.15.0/bin/node"
-      "runtimeExecutable": "/home/carlos/.nvm/versions/node/v21.7.1/bin/node"
+      "runtimeExecutable": "/home/caio/.nvm/versions/node/v24.15.0/bin/node"
+      //"runtimeExecutable": "/home/carlos/.nvm/versions/node/v21.7.1/bin/node"
     }
   ]
 }
