@@ -98,3 +98,4 @@ message_logs.txt
 *.xlsx
 *.txt
 .env
+.vscode/launch.json
